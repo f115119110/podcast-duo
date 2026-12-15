@@ -1,0 +1,22 @@
+# Secrets: never upload these
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Generated files
+outputs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local demo recordings (upload the video to YouTube instead)
+demo-recording/

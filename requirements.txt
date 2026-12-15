@@ -1,0 +1,8 @@
+gradio>=5.0
+edge-tts>=6.1.12
+openai>=1.40
+python-dotenv>=1.0
+trafilatura>=1.12
+requests>=2.31
+opencc-python-reimplemented>=0.1.7
+pytest>=8.0
