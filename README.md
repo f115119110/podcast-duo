@@ -69,14 +69,14 @@ I ran one final test with the real LLM (School iAI `Furen-large`) and the real v
 | Chinese, medium | 2 | 64.1 s / 73.6 s | 49.8 s | 145 s | 28 and 28 |
 | English web link, short | 1 | 18.6 s (0.9 s to read the page) | 13.5 s | 90 s | 10 |
 
-- **What works well**: all 15 episodes were made without an error. In all 15 the two hosts both spoke and nobody said "Host A" or "Host B" aloud. In 14 of 15 the hosts took turns on every line; in the other one (a Chinese short episode) one host spoke twice in a row, which still sounds natural. The script reader is also covered by 14 automatic tests (`pytest`).
+- **What works well**: all 15 episodes were made without an error. In all 15 the two hosts both spoke and nobody said "Host A" or "Host B" aloud. In 14 of 15 the hosts took turns on every line; in the other one (a Chinese short episode) one host spoke twice in a row, which still sounds natural. The script reader is also covered by 14 automatic tests (`pytest`). I also tested the speech-input button by hand with the real microphone of my laptop: it recorded my voice, turned it into the topic text, and the episode was then made as usual. The demo video does not show this part.
 - **Speed**: a short episode takes about 11 to 24 seconds from pressing the button to the finished MP3, and most of that is the LLM writing the script (8 to 15 seconds); the voices need about 4 seconds in English and 5 to 14 seconds in Chinese. A Chinese medium episode is much slower (about one minute), because the school LLM took 41 to 59 seconds to write 28 lines.
 - **What does not work yet, and why**:
   - The length setting is only a guide: a "short" episode should have 10 lines but one Chinese test got 19, and "medium" gave 22 to 28 lines (audio from 2 min 10 s to 3 min 20 s).
   - The voices are synthetic and have no pauses or laughter.
   - Web pages that need a login or are drawn by JavaScript cannot be read.
   - With only a topic, the LLM may state something wrong, so the prompt tells it to use well-known facts only. I did not check the facts in the 15 test episodes one by one.
-  - The speech-input button (microphone) is built but I have not tested it with a real microphone.
+  - The speech-input button was tried only by me, on one laptop microphone, with a few short sentences. I did not measure how accurate the speech recognition is.
 - **What I would add next**: background music, a third guest voice, saving past episodes, PDF upload.
 
 ## 5. How to Run It
