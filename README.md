@@ -59,9 +59,24 @@ The hardest part was getting a reliable script and a steady voice from services 
 
 ## 4. Results
 
-- **What works well**: with the real LLM, short episodes in Chinese and English were made on several topics, with two clearly different voices taking turns; the script reader is covered by 14 automatic tests (`pytest`).
-- **What does not work yet, and why**: the voices are synthetic and have no pauses or laughter; web pages that need a login or are drawn by JavaScript cannot be read; with only a topic, the LLM may state something wrong, so the prompt tells it to use well-known facts only; the speech-input button (microphone) is built but I have not tested it with a real microphone.
-- **Speed**: in my test runs a short episode (10 turns, about 50 seconds of audio) took roughly 6 to 15 seconds from pressing the button to the finished MP3, including the LLM call (School iAI `Furen-large`) and the voices.
+I ran one final test with the real LLM (School iAI `Furen-large`) and the real voices: 15 episodes on 10 different topics (5 in English, 5 in Chinese; the first 2 topics of each language were also made in the "medium" length) and 1 web link (the English Wikipedia page "Podcast"). It is a small test on one laptop and one home network, so treat the times as typical, not exact.
+
+| Test | Episodes | Time to finish (median / longest) | Of which LLM script | Audio length (median) | Dialogue lines |
+|---|---|---|---|---|---|
+| English, short | 5 | 16.8 s / 17.7 s | 12.5 s | 76 s | 10 |
+| English, medium | 2 | 20.5 s / 26.0 s | 12.2 s | 165 s | 22 and 28 |
+| Chinese, short | 5 | 19.6 s / 23.5 s | 13.0 s | 65 s | 10 (one had 19) |
+| Chinese, medium | 2 | 64.1 s / 73.6 s | 49.8 s | 145 s | 28 and 28 |
+| English web link, short | 1 | 18.6 s (0.9 s to read the page) | 13.5 s | 90 s | 10 |
+
+- **What works well**: all 15 episodes were made without an error. In all 15 the two hosts both spoke and nobody said "Host A" or "Host B" aloud. In 14 of 15 the hosts took turns on every line; in the other one (a Chinese short episode) one host spoke twice in a row, which still sounds natural. The script reader is also covered by 14 automatic tests (`pytest`).
+- **Speed**: a short episode takes about 11 to 24 seconds from pressing the button to the finished MP3, and most of that is the LLM writing the script (8 to 15 seconds); the voices need about 4 seconds in English and 5 to 14 seconds in Chinese. A Chinese medium episode is much slower (about one minute), because the school LLM took 41 to 59 seconds to write 28 lines.
+- **What does not work yet, and why**:
+  - The length setting is only a guide: a "short" episode should have 10 lines but one Chinese test got 19, and "medium" gave 22 to 28 lines (audio from 2 min 10 s to 3 min 20 s).
+  - The voices are synthetic and have no pauses or laughter.
+  - Web pages that need a login or are drawn by JavaScript cannot be read.
+  - With only a topic, the LLM may state something wrong, so the prompt tells it to use well-known facts only. I did not check the facts in the 15 test episodes one by one.
+  - The speech-input button (microphone) is built but I have not tested it with a real microphone.
 - **What I would add next**: background music, a third guest voice, saving past episodes, PDF upload.
 
 ## 5. How to Run It
